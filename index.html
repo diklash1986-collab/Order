@@ -34,6 +34,7 @@
   .vg .ic { width:26px; height:26px; border-radius:50%; background:#6b9a3a; display:flex; align-items:center; justify-content:center; }
   .vg svg { width:16px; height:16px; }
   .dish h2 { padding:0 34px; }
+  .size { font-size:16px; padding:0 34px; margin-top:2px; }
   .intro { text-align:right; } .intro .ln { margin:6px 0 12px; }
   ul.info { list-style:none; padding:0; margin:12px 0 0; } ul.info li { margin:4px 0; }
   ul.info li::before { content:'•'; color:var(--gold); margin-left:8px; }
@@ -122,7 +123,7 @@ function render() {
     var vegan = /#vegan/.test(d.help || ''), help = String(d.help || '').replace(/#vegan/g, '').trim();
     var badge = vegan ? el('span', { cls:'vg', title:'טבעוני' }) : null;
     if (badge) badge.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0-7 4.5-11.5 12-12.5-.8 7.6-5.3 12.5-12 12.5zm0 0l6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>טבעוני';
-    app.appendChild(card([badge, el('h2', { text:d.name }), el('div', { cls:'price', text:d.price + (isBox(d.name) ? ' ₪ לקופסה' : ' ₪ לליטר') }),
+    app.appendChild(card([badge, el('h2', { text:d.name.replace(/\s*\(250\s*גרם\)\s*/, ' ').trim() }), isBox(d.name) ? el('div', { cls:'size', text:'(250 גרם)' }) : null, el('div', { cls:'price', text:d.price + (isBox(d.name) ? ' ₪ לקופסה' : ' ₪ לליטר') }),
       help ? el('div', { cls:'sub', text:help }) : null, line(), pills, other], 'dish'));
   });
   app.appendChild(flower());
