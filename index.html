@@ -63,7 +63,7 @@
   .err { color:#a3361f; font-size:15px; margin-top:10px; min-height:1em; }
   .pot img { width:380px; max-width:90%; }
   .req { color:#a3361f; }
-  .cat { text-align:center; margin:30px 0 4px; }
+  .cat { text-align:center; margin:48px 0 6px; }
   .cat h1 { font-size:28px; }
 </style>
 </head>
@@ -97,7 +97,7 @@ function render() {
   app.appendChild(card([el('h1', { text:'היי לכל הרעבים והרעבות' }), line(), el('div', { text:'לפניכם המנות שניתן להזמין השבוע.' }), ul], 'intro'));
 
   app.appendChild(el('div', { style:'height:10px' }));
-  var CATS = ['מרקים', 'ממרחים', 'עיקריות'];
+  var CATS = ['עיקריות', 'מרקים', 'תוספות ומנות ירק', 'ממרחים'];
   CATS.forEach(function (c) {
     var ds = M.dishes.filter(function (d) { return catOf(d) == c; });
     if (!ds.length) return;
@@ -161,7 +161,11 @@ function render() {
   update();
 }
 
-function catOf(d) { return isBox(d.name) ? 'ממרחים' : (/^\s*מרק/.test(d.name) ? 'מרקים' : 'עיקריות'); }
+function catOf(d) {
+  if (isBox(d.name)) return 'ממרחים';
+  if (/^\s*מרק/.test(d.name)) return 'מרקים';
+  return Number(d.price) >= 80 ? 'עיקריות' : 'תוספות ומנות ירק';
+}
 function clearPills(box) { Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('on'); }); }
 
 function lines() {
