@@ -63,6 +63,8 @@
   .err { color:#a3361f; font-size:15px; margin-top:10px; min-height:1em; }
   .pot img { width:380px; max-width:90%; }
   .req { color:#a3361f; }
+  .cat { text-align:center; margin:30px 0 4px; }
+  .cat h1 { font-size:28px; }
 </style>
 </head>
 <body>
@@ -95,7 +97,14 @@ function render() {
   app.appendChild(card([el('h1', { text:'היי לכל הרעבים והרעבות' }), line(), el('div', { text:'לפניכם המנות שניתן להזמין השבוע.' }), ul], 'intro'));
 
   app.appendChild(el('div', { style:'height:10px' }));
-  M.dishes.forEach(function (d) {
+  var CATS = ['מרקים', 'ממרחים', 'עיקריות'];
+  CATS.forEach(function (c) {
+    var ds = M.dishes.filter(function (d) { return catOf(d) == c; });
+    if (!ds.length) return;
+    app.appendChild(el('div', { cls:'cat' }, [el('h1', { text:c }), line()]));
+    ds.forEach(dish);
+  });
+  function dish(d) {
     var pills = el('div', { cls:'pills' }), other = el('div', { cls:'other' });
     var oin = el('input', { type:'number', min: isBox(d.name) ? '1' : '0.5', step: isBox(d.name) ? '1' : '0.5', placeholder: isBox(d.name) ? 'כמה קופסאות?' : 'כמה ליטר?' });
     other.appendChild(oin);
@@ -125,7 +134,7 @@ function render() {
     if (badge) badge.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0-7 4.5-11.5 12-12.5-.8 7.6-5.3 12.5-12 12.5zm0 0l6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>טבעוני';
     app.appendChild(card([badge, el('h2', { text:d.name.replace(/\s*\(250\s*גרם\)\s*/, ' ').trim() }), isBox(d.name) ? el('div', { cls:'size', text:'(250 גרם)' }) : null, el('div', { cls:'price', text:d.price + (isBox(d.name) ? ' ₪ לקופסה' : ' ₪ לליטר') }),
       help ? el('div', { cls:'sub', text:help }) : null, line(), pills, other], 'dish'));
-  });
+  }
   app.appendChild(flower());
 
   app.appendChild(card([el('h2', {}, [document.createTextNode('איך קוראים לך? '), el('span', { cls:'req', text:'*' })]), line(), el('input', { type:'text', id:'name', autocomplete:'name' })]));
@@ -152,6 +161,7 @@ function render() {
   update();
 }
 
+function catOf(d) { return isBox(d.name) ? 'ממרחים' : (/^\s*מרק/.test(d.name) ? 'מרקים' : 'עיקריות'); }
 function clearPills(box) { Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('on'); }); }
 
 function lines() {
