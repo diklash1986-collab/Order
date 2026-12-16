@@ -19,6 +19,11 @@ function setup() {
   Logger.log(JSON.stringify(getMenu()).slice(0, 500));
 }
 
+// להריץ פעם אחת מהעורך: מאשר את הרשאת שליחת המיילים ושולח מייל בדיקה
+function testEmail() {
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'בדיקה: מיילים מדף ההזמנה עובדים', 'אם המייל הזה הגיע, ההרשאה לשליחת מיילים פעילה.');
+}
+
 // ================= API לדף ההזמנה =================
 function doGet(e) {
   return json({ menu: getMenu() });
@@ -76,7 +81,7 @@ function submitOrder(o) {
   if (!s.lines.length) throw new Error('אין מנות');
   var text = s.lines.map(function (l) { return l.dish + ': ' + qtyText(l); }).join('\n');
   ordersSheet().appendRow([new Date(), s.name, "'" + s.phone, s.email, s.pay, s.notes, text, s.liters, s.total, JSON.stringify(s.lines)]);
-  sendOrderEmails(s);
+  try { sendOrderEmails(s); } catch (err) { console.error('שליחת מייל נכשלה: ' + err); }
 }
 
 function ordersSheet() {
