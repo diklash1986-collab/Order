@@ -24,6 +24,13 @@ function testEmail() {
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'בדיקה: מיילים מדף ההזמנה עובדים', 'אם המייל הזה הגיע, ההרשאה לשליחת מיילים פעילה.');
 }
 
+// מייל הזמנה לדוגמה, בלי לשמור שורה בגיליון
+function testOrderEmail() {
+  sendOrderEmails({ name: 'בדיקה – הזמנה לדוגמה', phone: '050-0000000', email: '', pay: 'מזומן', notes: 'זו בדיקה בלבד',
+    lines: [{ dish: 'קציצות חריימה טופו ברוטב פיקנטי אדום', qty: 1, unit: 'ליטר', price: 115, sum: 115 },
+            { dish: 'פירה', qty: 1, unit: 'ליטר', price: 65, sum: 65 }], total: 180, liters: 2 });
+}
+
 // ================= API לדף ההזמנה =================
 function doGet(e) {
   return json({ menu: getMenu() });
